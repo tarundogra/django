@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Student</title>
+  <link rel="stylesheet" href={% static 'css/style.css' %}>
+  
+  <style>
+    .form-container { max-width:600px; margin:1rem auto; }
+    .actions { margin-top:1rem; display:flex; gap:.5rem }
+
+  </style>
+</head>
+<body>
+
+
+  <h1>Edit Student — {{ student.name }}</h1>
+
+  {% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <div class="form-container">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% if student.image %}
+      <div style="margin-bottom:12px">
+        <img src="{{ student.image.url }}" alt="{{ student.name }}" style="width:96px;height:96px;border-radius:8px;object-fit:cover">
+      </div>
+      {% endif %}
+      {{ form.as_p }}
+      <div class="actions">
+        <button type="submit" class="submit-btn">Save changes</button>
+        <a class="btn" href="{% url 'student_form' %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+</body>

@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    .profile-card { max-width:600px; margin:60px auto; background:#fff; padding:24px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.08); text-align:center }
+    .profile-card h2 { color:#004aad; margin-bottom:6px }
+    .profile-card p { color:#444 }
+    .profile-avatar { width:96px; height:96px; border-radius:50%; background:#eee; display:inline-block; margin-bottom:12px }
+    .student-fields { margin-top:12px; text-align:left }
+    .student-fields dt { font-weight:600 }
+  </style>
+</head>
+<body>
+  {% include 'navbar.html' %}
+
+  <div class="profile-card">
+    {% if student and student.image %}
+      <img src="{{ student.image.url }}" alt="{{ student.name }}" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:12px">
+    {% else %}
+      <div class="profile-avatar" aria-hidden="true"></div>
+    {% endif %}
+    <h2>{{ user.get_full_name|default:user.get_username }}</h2>
+    <p>{{ user.email }}</p>
+
+    {% if student %}
+    <div class="student-fields">
+      <dl>
+        <dt>Age</dt>
+        <dd>{{ student.age }}</dd>
+        <dt>Roll Number</dt>
+        <dd>{{ student.roll_number }}</dd>
+        <dt>Classroom</dt>
+        <dd>{{ student.classroom }}</dd>
+      </dl>
+    </div>
+    {% else %}
+    <p style="margin-top:12px; color:#666">No student profile found for your account.</p>
+    {% endif %}
+
+    <p style="margin-top:18px"><a href="{% url 'student_form' %}">View students</a></p>
+  </div>
+</body>
+</html>

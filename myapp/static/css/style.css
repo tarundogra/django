@@ -1,0 +1,501 @@
+/* ===== Global Styling ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #f5f7fa;
+  color: #333;
+}
+
+/* ===== Navbar ===== */
+nav {
+  background-color: #004aad;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+}
+
+nav h1 {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  color: #ffda47;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  background: url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1400&q=60') center/cover no-repeat;
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  flex-direction: column;
+  padding: 0 20px;
+}
+
+.hero h2 {
+  font-size: 48px;
+  background: rgba(0,0,0,0.5);
+  padding: 10px 20px;
+  border-radius: 10px;
+}
+
+.hero p {
+  font-size: 20px;
+  margin-top: 15px;
+  background: rgba(0,0,0,0.4);
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+/* ===== Why Us Section ===== */
+.why-us {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.why-us h2 {
+  font-size: 36px;
+  color: #004aad;
+  margin-bottom: 20px;
+}
+
+.why-us p {
+  max-width: 800px;
+  margin: auto;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* ===== Top Students Section ===== */
+.students {
+  padding: 60px 30px;
+  text-align: center;
+  background-color: #eef3fa;
+}
+
+.students h2 {
+  color: #004aad;
+  font-size: 36px;
+  margin-bottom: 30px;
+}
+
+.top-students {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.student-card {
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  width: 250px;
+  padding: 20px;
+  text-align: center;
+}
+
+.student-card img {
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.student-card h3 {
+  margin: 10px 0 5px;
+  color: #004aad;
+}
+
+.student-card p {
+  font-size: 15px;
+  color: #555;
+}
+
+/* ===== Gallery Section ===== */
+.gallery {
+  padding: 60px 30px;
+  text-align: center;
+}
+
+.gallery h2 {
+  color: #004aad;
+  font-size: 36px;
+  margin-bottom: 30px;
+}
+
+.gallery-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.gallery-images img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* ===== Footer ===== */
+footer {
+  background-color: #004aad;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 60px;
+}
+
+/* aboutcss */
+
+
+/* ===== About Page ===== */
+.about {
+  padding: 60px 30px;
+  text-align: center;
+}
+
+.about h2 {
+  font-size: 36px;
+  color: #004aad;
+  margin-bottom: 30px;
+}
+
+.principal-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.principal-section img {
+  width: 300px;
+  height: 350px;
+  border-radius: 15px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.principal-section p {
+  max-width: 600px;
+  font-size: 17px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.staff {
+  background-color: #eef3fa;
+  padding: 50px 20px;
+}
+
+.staff h3 {
+  color: #004aad;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.staff p {
+  max-width: 800px;
+  margin: auto;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.schedule {
+  padding: 50px 20px;
+}
+
+.schedule h3 {
+  color: #004aad;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.schedule ul {
+  list-style: none;
+  max-width: 600px;
+  margin: auto;
+  text-align: left;
+}
+
+.schedule ul li {
+  font-size: 17px;
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+/* studentformcss */
+
+body {
+  background: linear-gradient(120deg, #e0f7fa, #ffffff);
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  text-align: center;
+  color: #004d40;
+  margin-top: 30px;
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+}
+
+/* ==== FORM STYLING ==== */
+.form-container {
+  background-color: #ffffff;
+  width: 50%;
+  margin: 30px auto;
+  padding: 30px 40px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.student-form p {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 18px;
+}
+
+.student-form input,
+.student-form select,
+.student-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-top: 6px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.student-form input:focus,
+.student-form select:focus,
+.student-form textarea:focus {
+  border-color: #00796b;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 121, 107, 0.3);
+}
+
+.submit-btn {
+  display: block;
+  width: 100%;
+  background: #00796b;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 600;
+  margin-top: 10px;
+  transition: background 0.3s ease;
+}
+
+.submit-btn:hover {
+  background: #004d40;
+  transform: scale(1.02);
+}
+
+/* ==== TABLE STYLING ==== */
+.table-section {
+  width: 85%;
+  margin: 40px auto;
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 20px 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.table-section h2 {
+  text-align: center;
+  color: #004d40;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.student-table th {
+  background: #00695c;
+  color: #fff;
+  text-align: left;
+  padding: 12px 15px;
+  font-weight: 600;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.student-table tr {
+  background-color: #f9f9f9;
+  transition: all 0.2s ease;
+}
+
+.student-table tr:hover {
+  background-color: #e0f2f1;
+  transform: scale(1.01);
+  box-shadow: 0 3px 10px rgba(0, 105, 92, 0.1);
+}
+
+.student-table td {
+  padding: 12px 15px;
+  font-size: 15px;
+  color: #333;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Action Buttons */
+.edit-btn, .update-btn, .delete-btn {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  margin-right: 5px;
+  transition: background 0.3s ease;
+}
+
+.edit-btn { background-color: #2196F3; }
+.update-btn { background-color: #FF9800; }
+.delete-btn { background-color: #f44336; }
+
+.edit-btn:hover { background-color: #1976D2; }
+.update-btn:hover { background-color: #E65100; }
+.delete-btn:hover { background-color: #d32f2f; }
+
+/* No data */
+.no-data {
+  text-align: center;
+  color: #777;
+  font-size: 1.1rem;
+  margin-top: 20px;
+}
+
+/* Back button */
+.back-btn {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.back-btn button {
+  background: #004d40;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.back-btn button:hover {
+  background: #00796b;
+}
+
+
+
+/* signupcss\ */
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #c8e6c9, #ffffff);
+  margin: 0;
+  padding: 0;
+}
+
+.signup-container {
+  width: 400px;
+  margin: 100px auto;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  padding: 30px 40px;
+  text-align: center;
+}
+
+.signup-container h2 {
+  margin-bottom: 25px;
+  color: #2e7d32;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #333;
+}
+
+input[type="text"],
+input[type="email"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.4);
+  outline: none;
+}
+
+button {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  width: 100%;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #388e3c;
+}
+
+
+
+
+
+

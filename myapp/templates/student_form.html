@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Student</title>
+  <link rel="stylesheet" href={% static 'css/style.css' %}>
+  
+</head>
+<style>
+   .btn1 button {
+    background-color: #4CAF50; 
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    margin: 2px 1px;
+    cursor: pointer;
+    border-radius: 4px;
+   }
+
+   .btn button {
+    background-color: #f44336; /* Red */
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    margin: 2px 1px;
+    cursor: pointer;
+    border-radius: 4px;
+   }
+</style>
+<body>
+
+
+  <h1>Add Student</h1>
+
+  {% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+    <div class="form-container">
+    <form method="post" class="student-form" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="submit-btn">Add Student</button>
+    </form>
+  </div>
+
+  {% if students %}
+  <div class="table-section">
+    <h2>Our Students</h2>
+    <table class="student-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Photo</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Age</th>
+          <th>Roll Number</th>
+          <th>Classroom</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td>{{ s.id }}</td>
+          <td>{% if s.image %}<img src="{{ s.image.url }}" alt="{{ s.name }}" style="width:48px;height:48px;border-radius:6px;object-fit:cover">{% else %}-{% endif %}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.email }}</td>
+          <td>{{ s.age }}</td>
+          <td>{{ s.roll_number }}</td>
+          <td>{{ s.classroom }}</td>
+          <td>
+           <a class="btn1" href="{% url 'edit_student' s.id %}"> <button>Update</button></a><br> <br>
+            <a class="btn" href="{% url 'delete_student' s.id %}" onclick="return confirm('Are you sure you want to delete this student?');"><button>Delete</button></a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="no-data">No students yet.</p>
+  {% endif %}
+
+  <div class="back-btn">
+    <a href="/"><button>Back to Home</button></a>
+  </div>
+</body>
+</html>

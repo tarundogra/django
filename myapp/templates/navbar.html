@@ -1,0 +1,13 @@
+{% load static %}
+<nav style="background:#004aad; padding:12px 18px; color:#fff;">
+  <div style="max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between;">
+    <div>
+      <a href="{% url 'index' %}" style="color:#fff; font-weight:700; text-decoration:none; font-size:18px">My School</a>
+    </div>
+    <div style="display:flex; gap:14px; align-items:center">
+      <a href="{% url 'student_form' %}" style="color:#fff; text-decoration:none">Students</a>
+      <a href="{% url 'signin' %}" style="color:#fff; text-decoration:none">Sign in</a>
+      <a href="{% url 'about' %}" style="color:#fff; text-decoration:none">About</a>
+    </div>
+  </div>
+</nav>
